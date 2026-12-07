@@ -13,7 +13,7 @@ for j,mod in enumerate(['MLP','GBT']):
     for k,l,c,ls in meths:
         y=m[m.method==k]
         if len(y)==0: continue
-        y=y.set_index('rho').loc[R]; a.errorbar(x,y.amp,yerr=y.amp_sd,marker='o',color=c,ls=ls,capsize=3,label=l)
+        y=y.set_index('rho').loc[R]; a.errorbar(x,y.amp,yerr=y.amp_ci,marker='o',color=c,ls=ls,capsize=3,label=l)
     a.set(title=f'({"bc"[j]}) Amplification, {"neural network" if mod=="MLP" else "gradient-boosted trees"}',ylabel='Attribution L1 error / pricing MAE',xlabel='|ρ(S,σ)|')
 for a in ax: a.set_xticks(x); a.set_xticklabels(['0','0.9','0.99']); a.grid(alpha=.3)
 ax[0].legend(fontsize=7); ax[1].legend(fontsize=7)

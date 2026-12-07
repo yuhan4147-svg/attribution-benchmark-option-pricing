@@ -5,7 +5,7 @@ def ci(x):
 
 d5=pd.read_csv('results_exp5.csv'); d6=pd.read_csv('results_exp6.csv')
 s5=d5.groupby(['model','method','baseline','rho']).agg(price_mae=('price_mae','mean'),query_mae=('query_mae','mean'),
-  amp=('amplification','mean'),amp_sd=('amplification',ci),full_rank=('full_rank','mean'),top1=('top1','mean'),
+  amp=('amplification','mean'),amp_ci=('amplification',ci),full_rank=('full_rank','mean'),top1=('top1','mean'),
   sign_flip=('sign_flip','mean'),p90=('rel_err_p90','mean')).reset_index()
 s5.to_csv('summary_exp5.csv',index=False)
 s6=d6.groupby(['model','baseline','indicator','rho']).agg(spearman=('spearman','mean'),auroc=('auroc_top10','mean'),auroc_sd=('auroc_top10','std')).reset_index()
@@ -14,7 +14,7 @@ pd.set_option('display.width',200); print(s5.round(3).to_string()); print(s6.rou
 fig,ax=plt.subplots(1,3,figsize=(14,4))
 for (m,me),c in zip([('MLP','BShap'),('GBT','BShap'),('RF','BShap'),('MLP','IG')],['C0','C1','C2','C3']):
     x=s5[(s5.model==m)&(s5.method==me)&(s5.baseline=='calm')]
-    ax[0].errorbar(x.rho,x.amp,yerr=x.amp_sd,marker='o',color=c,label=f'{m}-{me}',capsize=3)
+    ax[0].errorbar(x.rho,x.amp,yerr=x.amp_ci,marker='o',color=c,label=f'{m}-{me}',capsize=3)
     ax[1].plot(x.rho,x.full_rank,marker='o',color=c,label=f'{m}-{me}')
 ax[0].set(xlabel='|ρ(S,σ)|',ylabel='Amplification (attr L1 / price MAE)',title='Heston: amplification (calm baseline)')
 ax[1].set(xlabel='|ρ(S,σ)|',ylabel='Full-rank agreement',title='Heston: rank agreement (calm baseline)')
